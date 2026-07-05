@@ -719,6 +719,35 @@ h1, h2, h3, h4 {
   transform: translate(-50%, -50%) scale(1);
 }
 
+.mute-toggle-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+.carousel-slide:hover .mute-toggle-btn,
+.carousel-slide.active .mute-toggle-btn {
+  opacity: 1;
+}
+
+.mute-toggle-btn:hover {
+  background: var(--color-accent);
+  transform: scale(1.1);
+}
+
 .client-name {
   position: absolute;
   bottom: 1.5rem;

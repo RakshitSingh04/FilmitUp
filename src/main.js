@@ -422,6 +422,22 @@ document.addEventListener("DOMContentLoaded", () => {
     let isProgrammaticScroll = false;
     let scrollTimeout;
 
+    let isUserMuted = false;
+
+    const updateMuteIcons = () => {
+      document.querySelectorAll('.mute-toggle-btn').forEach(btn => {
+        const onIcon = btn.querySelector('.icon-volume-on');
+        const offIcon = btn.querySelector('.icon-volume-off');
+        if (isUserMuted) {
+          if (onIcon) onIcon.style.display = 'none';
+          if (offIcon) offIcon.style.display = 'block';
+        } else {
+          if (onIcon) onIcon.style.display = 'block';
+          if (offIcon) offIcon.style.display = 'none';
+        }
+      });
+    };
+
     // Helper to play only the active video
     const playActiveVideo = (index) => {
       slides.forEach((slide, i) => {
@@ -429,11 +445,15 @@ document.addEventListener("DOMContentLoaded", () => {
         const video = slide.querySelector('video');
         if (video) {
           if (i === index) {
-            video.muted = false;
+            video.muted = isUserMuted;
             video.play().catch(e => {
-              console.log('Unmuted autoplay prevented, falling back to muted autoplay:', e);
-              video.muted = true;
-              video.play().catch(err => console.log('Video play prevented:', err));
+              if (!isUserMuted) {
+                console.log('Unmuted autoplay prevented, falling back to muted autoplay:', e);
+                isUserMuted = true;
+                updateMuteIcons();
+                video.muted = true;
+                video.play().catch(err => console.log('Video play prevented:', err));
+              }
             });
           } else {
             video.muted = true;
@@ -505,6 +525,20 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     });
+
+    // Mute toggle listeners
+    document.querySelectorAll('.mute-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        isUserMuted = !isUserMuted;
+        updateMuteIcons();
+        const activeVideo = slides[activeIndex].querySelector('video');
+        if (activeVideo) {
+          activeVideo.muted = isUserMuted;
+        }
+      });
+    });
+
     
     // Listen to manual scroll to update activeIndex (clamped to max visible index)
     let scrollTicking = false;

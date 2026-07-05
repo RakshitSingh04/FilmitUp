@@ -164,7 +164,6 @@ h1, h2, h3, h4 {
 }
 .section-title strong {
   font-weight: 900;
-  font-family: var(--font-heading);
 }
 
 .section-subtitle {
@@ -295,7 +294,7 @@ h1, h2, h3, h4 {
 
 /* Nav CTA Button */
 .nav-cta {
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+  background: var(--color-accent);
   color: #fff !important;
   border: none;
   border-radius: 50px;
@@ -349,7 +348,7 @@ h1, h2, h3, h4 {
   text-decoration: none;
   border-radius: 4px;
   transition: var(--transition);
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+  background: var(--color-accent);
   color: var(--color-text-light);
   border: none;
   cursor: pointer;
@@ -567,24 +566,9 @@ h1, h2, h3, h4 {
   z-index: 1;
 }
 
-.btn-cta::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 100%;
-  background: var(--color-text-dark);
-  transition: width 0.4s cubic-bezier(0.86, 0, 0.07, 1);
-  z-index: -1;
-}
-
 .btn-cta:hover {
-  color: var(--color-light-bg);
-}
-
-.btn-cta:hover::before {
-  width: 100%;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
 }
 
 .play-icon {
@@ -1725,13 +1709,15 @@ h1, h2, h3, h4 {
 .mobile-menu-content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   width: 100%;
-  padding: 0 10%;
+  padding: 0 5%;
 }
 .mobile-cta-wrapper {
-  margin-top: 3rem;
-  padding-left: 1rem;
+  margin-top: 2rem;
+  padding: 0;
+  display: flex;
+  justify-content: center;
   opacity: 0;
   transform: translateY(20px);
   transition: all 0.4s ease;
@@ -1748,14 +1734,14 @@ h1, h2, h3, h4 {
 }
 .mobile-nav-links {
   list-style: none;
-  text-align: left;
-  padding: 0 2rem;
+  text-align: center;
+  padding: 0;
   width: 100%;
 }
 .mobile-nav-links li {
   margin: 2rem 0;
   opacity: 0;
-  transform: translateX(30px);
+  transform: translateY(30px);
 }
 .mobile-nav-links a {
   font-size: 2rem;
@@ -1763,13 +1749,10 @@ h1, h2, h3, h4 {
   color: var(--color-text-light);
   text-decoration: none;
   text-transform: uppercase;
-  border-left: 2px solid transparent;
-  padding-left: 1rem;
-  transition: border-color 0.3s ease, color 0.3s ease;
+  transition: color 0.3s ease;
 }
 .mobile-nav-links a:hover, .mobile-nav-links a.active { 
   color: var(--color-accent); 
-  border-color: var(--color-accent);
 }
 
 .swipe-hint {

@@ -265,7 +265,7 @@ document.addEventListener("DOMContentLoaded", () => {
       trigger: elem,
       start: "top 85%",
       onEnter: function() {
-        gsap.fromTo(elem, { y: 60, autoAlpha: 0, filter: 'blur(5px)' }, { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1, ease: "power3.out", overwrite: "auto" });
+        gsap.fromTo(elem, { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, ease: "power3.out", overwrite: "auto" });
       },
       once: true
     });
@@ -276,7 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
       trigger: elem,
       start: "top 85%",
       onEnter: function() {
-        gsap.fromTo(elem, { x: 60, autoAlpha: 0, filter: 'blur(5px)' }, { x: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1, ease: "power3.out", overwrite: "auto" });
+        gsap.fromTo(elem, { x: 60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 1, ease: "power3.out", overwrite: "auto" });
       },
       once: true
     });

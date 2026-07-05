@@ -1792,6 +1792,7 @@ h1, h2, h3, h4 {
 @media (max-width: 768px) {
   .desktop-nav { display: none; }
   .hamburger { display: flex; }
+  .logo .nav-logo-img { height: 25px; }
 }
 
 /* GSAP Animations Utility */

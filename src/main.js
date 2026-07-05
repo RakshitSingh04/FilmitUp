@@ -429,8 +429,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const video = slide.querySelector('video');
         if (video) {
           if (i === index) {
-            video.play().catch(e => console.log('Video play prevented:', e));
+            video.muted = false;
+            video.play().catch(e => {
+              console.log('Unmuted autoplay prevented, falling back to muted autoplay:', e);
+              video.muted = true;
+              video.play().catch(err => console.log('Video play prevented:', err));
+            });
           } else {
+            video.muted = true;
             video.pause();
           }
         }

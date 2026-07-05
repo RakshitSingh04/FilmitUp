@@ -2035,7 +2035,8 @@ h1, h2, h3, h4 {
   }
 
   .btn-cta {
-    width: 100%;
+    width: auto;
+    margin: 0 auto;
     justify-content: center;
   }
 
